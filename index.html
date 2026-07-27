@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KJ Bridal & Co. | Wedding Coordination & Planning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush:#f3e3e0;
+    --blush-deep:#e8c9c9;
+    --mauve:#a8536b;
+    --burgundy:#7a2e3d;
+    --black:#1b1616;
+    --gold:#c9a24b;
+    --gold-soft:#e4cf9b;
+    --cream:#fbf5f0;
+    --text:#2b2323;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Montserrat',sans-serif;
+    color:var(--text);
+    background:var(--cream);
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Playfair Display',serif;}
+  .script{font-family:'Cormorant Garamond',serif; font-style:italic;}
+  a{text-decoration:none;color:inherit;}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px;}
+
+  /* PREVIEW BAR */
+  .preview-bar{
+    position:fixed;top:0;left:0;right:0;z-index:101;
+    background:var(--black);color:#fff;
+    display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+    padding:9px 20px;font-size:.74rem;letter-spacing:.5px;
+    font-family:'Montserrat',sans-serif;font-weight:500;
+    border-bottom:1px solid rgba(228,207,155,.35);
+  }
+  .preview-bar strong{color:var(--gold-soft);font-weight:600;}
+  .preview-bar .pb-dot{opacity:.4;}
+  .preview-bar a{color:var(--gold-soft);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(228,207,155,.5);transition:text-decoration-color .2s;}
+  .preview-bar a:hover{text-decoration-color:var(--gold-soft);}
+
+  /* NAV */
+  nav{
+    position:fixed;top:38px;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 40px;
+    background:rgba(251,245,240,0.9);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(0,0,0,0.06);
+    transition:padding .3s ease;
+  }
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Playfair Display',serif;font-size:1.3rem;letter-spacing:.5px;color:var(--burgundy);}
+  .logo .mark{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gold-soft),var(--gold));display:flex;align-items:center;justify-content:center;color:var(--black);font-size:16px;}
+  .nav-links{display:flex;gap:36px;font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;}
+  .nav-links a{position:relative;padding-bottom:4px;}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:width .3s;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{background:var(--burgundy);color:#fff;padding:11px 24px;border-radius:2px;font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;}
+  .hamburger{display:none;background:none;border:none;cursor:pointer;color:var(--burgundy);}
+  .mobile-menu{
+    display:none;position:fixed;left:0;right:0;top:calc(38px + 73px);z-index:99;
+    background:var(--cream);border-bottom:1px solid rgba(0,0,0,.08);
+    flex-direction:column;padding:8px 24px 20px;
+    box-shadow:0 12px 24px rgba(0,0,0,.08);
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{
+    padding:14px 0;font-size:.92rem;letter-spacing:1px;text-transform:uppercase;font-weight:500;
+    color:var(--text);border-bottom:1px solid rgba(0,0,0,.06);
+  }
+  .mobile-menu a.mobile-cta{color:var(--burgundy);font-weight:700;border-bottom:none;}
+
+  /* HERO */
+  .hero{
+    min-height:100vh;
+    display:flex;align-items:center;
+    position:relative;
+    background:
+      linear-gradient(100deg, rgba(27,22,22,.72) 20%, rgba(122,46,61,.35)),
+      url('hero.jpg') center 38%/cover;
+    padding-top:118px;
+  }
+  .hero-inner{position:relative;z-index:2;max-width:760px;margin:0 40px;color:#fff;}
+  .hero-eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:.78rem;letter-spacing:3px;text-transform:uppercase;
+    color:var(--gold-soft);margin-bottom:22px;font-weight:500;
+  }
+  .hero-eyebrow::before{content:"";width:36px;height:1px;background:var(--gold-soft);}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.06;font-weight:700;margin-bottom:22px;}
+  .hero h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold-soft);font-weight:500;}
+  .hero p{font-size:1.08rem;line-height:1.7;color:rgba(255,255,255,.88);max-width:520px;margin-bottom:36px;font-weight:300;}
+  .btn-row{display:flex;gap:18px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:15px 32px;font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;
+    border-radius:2px;transition:all .25s ease;cursor:pointer;border:1px solid transparent;
+  }
+  .btn-primary{background:var(--gold);color:var(--black);}
+  .btn-primary:hover{background:var(--gold-soft);transform:translateY(-2px);}
+  .btn-outline{border-color:rgba(255,255,255,.6);color:#fff;}
+  .btn-outline:hover{background:rgba(255,255,255,.12);}
+
+  .scroll-cue{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);color:#fff;opacity:.7;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.7rem;letter-spacing:2px;text-transform:uppercase;}
+
+  /* SECTION HEADERS */
+  .section{padding:110px 0;}
+  .section-alt{background:var(--blush);}
+  .eyebrow{
+    font-size:.78rem;letter-spacing:3px;text-transform:uppercase;color:var(--mauve);font-weight:600;
+    display:flex;align-items:center;gap:10px;margin-bottom:16px;
+  }
+  .eyebrow::before{content:"";width:30px;height:1px;background:var(--mauve);}
+  .section-title{font-size:clamp(2rem,3.6vw,2.9rem);font-weight:700;color:var(--black);margin-bottom:20px;}
+  .section-sub{max-width:600px;color:#5c4f4f;line-height:1.75;font-weight:300;font-size:1.02rem;}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+  .about-photo{
+    aspect-ratio:4/5;position:relative;
+    display:flex;align-items:center;justify-content:center;
+    margin:0 24px 24px 0;
+  }
+  .about-photo-inner{
+    width:100%;height:100%;border-radius:4px;overflow:hidden;position:relative;
+    background:linear-gradient(160deg,var(--burgundy),var(--black));
+    display:flex;align-items:center;justify-content:center;
+  }
+  .about-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+  .about-photo-inner::before{content:"";position:absolute;inset:14px;border:1px solid rgba(228,207,155,.5);z-index:2;pointer-events:none;}
+  .about-photo .initials{font-family:'Playfair Display',serif;font-size:5.5rem;color:rgba(228,207,155,.55);}
+  .about-badge{
+    position:absolute;bottom:-24px;right:-24px;background:var(--gold);
+    padding:20px 26px;border-radius:4px;box-shadow:0 12px 30px rgba(0,0,0,.18);
+    text-align:center;z-index:3;
+  }
+  .about-badge strong{display:block;font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--black);}
+  .about-badge span{font-size:.68rem;letter-spacing:1.5px;text-transform:uppercase;color:#443417;}
+  .about-copy p{color:#5c4f4f;line-height:1.85;margin-bottom:18px;font-weight:300;}
+  .signature{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.6rem;color:var(--mauve);margin-top:10px;}
+
+  /* SERVICES */
+  .services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:60px;}
+  .service-card{
+    background:#fff;padding:38px 28px;border-radius:6px;border:1px solid rgba(0,0,0,.06);
+    transition:transform .3s ease, box-shadow .3s ease;position:relative;
+  }
+  .service-card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(122,46,61,.12);}
+  .service-icon{
+    width:52px;height:52px;border-radius:50%;background:var(--blush);
+    display:flex;align-items:center;justify-content:center;color:var(--burgundy);margin-bottom:20px;
+  }
+  .service-card h3{font-size:1.15rem;margin-bottom:10px;color:var(--black);}
+  .service-card p{color:#6b5d5d;line-height:1.65;font-size:.92rem;font-weight:300;}
+  .service-price{
+    display:inline-block;margin-bottom:14px;padding:4px 12px;border-radius:999px;
+    background:var(--gold-soft);color:#443417;font-size:.7rem;font-weight:700;
+    letter-spacing:.5px;text-transform:uppercase;
+  }
+
+  /* WHY US STRIP */
+  .why-strip{background:var(--black);color:#fff;padding:80px 0;}
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;}
+  .why-item{text-align:center;}
+  .why-item i{color:var(--gold);margin-bottom:16px;}
+  .why-item h4{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:8px;font-weight:600;}
+  .why-item p{font-size:.85rem;color:rgba(255,255,255,.65);line-height:1.6;font-weight:300;}
+
+  /* GALLERY */
+  .gallery-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;margin-top:60px;}
+  .gallery-item{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:4/3;}
+  .gallery-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;}
+  .gallery-item:hover img{transform:scale(1.06);}
+  .gallery-caption{
+    position:absolute;left:0;right:0;bottom:0;padding:22px 26px;
+    background:linear-gradient(0deg, rgba(0,0,0,.6), transparent);
+    color:#fff;font-family:'Playfair Display',serif;font-size:1.05rem;
+  }
+
+  /* EXPO BANNER */
+  .expo-banner{
+    background:linear-gradient(120deg,var(--burgundy),var(--mauve));
+    color:#fff;padding:60px 0;position:relative;overflow:hidden;
+  }
+  .expo-banner::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.06);}
+  .expo-inner{display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap;position:relative;z-index:1;}
+  .expo-text .eyebrow{color:var(--gold-soft);}
+  .expo-text .eyebrow::before{background:var(--gold-soft);}
+  .expo-text h3{font-size:1.8rem;margin-bottom:10px;}
+  .expo-text p{color:rgba(255,255,255,.85);font-weight:300;max-width:480px;}
+  .expo-meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:16px;font-size:.85rem;color:var(--gold-soft);}
+  .expo-meta span{display:flex;align-items:center;gap:8px;}
+
+  /* TESTIMONIALS */
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:60px;}
+  .testi-card{background:#fff;padding:38px 32px;border-radius:6px;border:1px solid rgba(0,0,0,.06);}
+  .stars{display:flex;gap:4px;color:var(--gold);margin-bottom:18px;}
+  .testi-card p{font-style:italic;font-family:'Cormorant Garamond',serif;font-size:1.15rem;line-height:1.6;color:#3a2f2f;margin-bottom:20px;}
+  .testi-who{display:flex;align-items:center;gap:12px;}
+  .testi-avatar{width:42px;height:42px;border-radius:50%;background:var(--blush-deep);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;color:var(--burgundy);font-weight:700;}
+  .testi-who strong{display:block;font-size:.9rem;}
+  .testi-who span{font-size:.78rem;color:#8a7a7a;}
+
+  /* CTA */
+  .cta-section{
+    background:var(--blush);text-align:center;padding:110px 0;position:relative;
+  }
+  .cta-section h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:20px;color:var(--black);}
+  .cta-section p{max-width:520px;margin:0 auto 36px;color:#5c4f4f;line-height:1.75;font-weight:300;}
+
+  /* FOOTER */
+  footer{background:var(--black);color:rgba(255,255,255,.7);padding:70px 0 30px;}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:50px;margin-bottom:50px;}
+  .footer-brand .logo{color:#fff;margin-bottom:16px;}
+  .footer-brand p{font-size:.88rem;line-height:1.7;color:rgba(255,255,255,.5);max-width:280px;font-weight:300;}
+  footer h5{color:#fff;font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:20px;font-weight:600;}
+  footer ul{list-style:none;}
+  footer li{margin-bottom:12px;font-size:.88rem;}
+  footer li a{color:rgba(255,255,255,.6);transition:color .2s;}
+  footer li a:hover{color:var(--gold-soft);}
+  .footer-social{display:flex;gap:12px;margin-top:18px;}
+  .footer-social a{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;transition:all .2s;}
+  .footer-social a:hover{background:var(--gold);border-color:var(--gold);color:var(--black);}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.78rem;color:rgba(255,255,255,.4);}
+
+  @media (max-width:1100px) and (min-width:901px){
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:900px){
+    .nav-links,.nav-cta{display:none;}
+    .hamburger{display:block;}
+    .about-grid,.services-grid,.why-grid,.testi-grid,.gallery-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .expo-inner{flex-direction:column;align-items:flex-start;}
+    .scroll-cue{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-bar" id="previewBar">
+  <span>This preview link is available for</span>
+  <strong id="countdownText">—</strong>
+  <span class="pb-dot">·</span>
+  <span>Contact Amanda to make it official — <a href="https://sites.codexbizops.com/get-started" target="_blank" rel="noopener">click here</a></span>
+</div>
+
+<nav>
+  <div class="logo"><span class="mark"><!-- @license lucide-static v1.27.0 - ISC -->
+<svg
+  class="lucide lucide-gem"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10.5 3 8 9l4 13 4-13-2.5-6" />
+  <path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z" />
+  <path d="M2 9h20" />
+</svg></span>KJ Bridal & Co.</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#expo">Wedding Expo</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="https://sites.codexbizops.com/get-started" target="_blank" rel="noopener" class="nav-cta">Claim This Site</a>
+  <button class="hamburger" id="menuToggle" aria-label="Open menu" aria-expanded="false"><!-- @license lucide-static v1.27.0 - ISC -->
+<svg
+  class="lucide lucide-menu"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg></button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#expo">Wedding Expo</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#contact">Contact</a>
+  <a href="https://sites.codexbizops.com/get-started" target="_blank" rel="noopener" class="mobile-cta">Claim This Site</a>
+</div>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Wedding Coordination · Planning · Officiant Services</div>
+    <h1>Creating Seamless Celebrations, <em>Unforgettable Memories.</em></h1>
+    <p>KJ Bridal & Co. brings calm, clarity, and Southern warmth to your wedding day — so you get to actually be present in it. Based in Central Texas, serving couples across the region.</p>
+    <div class="btn-row">
+      <a href="#contact" class="btn btn-primary"><!-- @license lucide-static v1.27.0 - ISC -->
+<svg
+  class="lucide lucide-calendar-heart"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.127 22H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5.125" />
+  <path d="M14.62 18.8A2.25 2.25 0 1 1 18 15.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0z" />
+  <path d="M16 2v4" />
+  <path d="M3 10h18" />
+  <path d="M8 2v4" />
+</svg>Check Your Date</a>
+      <a href="#services" class="btn btn-outline"><!-- @license lucide-static v1.27.0 - ISC -->
+<svg
+  class="lucide lucide-arrow-down-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m7 7 10 10" />
+  <path d="M17 7v10H7" />
+</svg>Explore Services</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><!-- @license lucide-static v1.27.0 - ISC -->
+<svg
+  class="lucide lucide-chevron-down"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 9 6 6 6-6" />
+</svg></div>
+</section>
+
+<section class="section" id="about">
+  <div class="container about-grid">
+    <div class="about-photo">
+      <div class="about-photo-inner">
+        <img src="kay.jpg" alt="Kay, owner and lead wedding coordinator of KJ Bridal & Co.">
+      </div>
+      <div class="about-badge"><strong>5+</strong><span>Years Coordinating</span></div>
+    </div>
+    <div class="about-copy">
+      <div class="eyebrow">Meet Kay</div>
+      <h2 class="section-title">Your Day, Handled With Heart.</h2>
+      <p>I started KJ Bridal & Co. because I believe every couple deserves a wedding day that feels like <em class="script">them</em> — not a stressed-out version of a Pinterest board. From the first planning call to the final send-off, I handle the logistics, the vendors, and the "wait, what do we do about..." moments, so you don't have to.</p>
+      <p>Whether you need full planning from day one, month-of coordination, or an officiant who actually gets your story right, I'm here to make sure the day runs as beautifully as it looks.</p>
+      <p class="signature">— Kay, Owner & Lead Wedding Coordinator</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="services">
+  <div class="container">
+    <div class="eyebrow">What We Offer</div>
+    <h2 class="section-title">Services Built Around Your Timeline</h2>
+    <p class="section-sub">Every couple's planning journey looks different — pick the level of support that fits yours, or let's build a custom package together.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><!-- @license lucide-static v1.27.0 - ISC -->
+<svg
+  class="lucide lucide-calendar-check-2"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8 2v4" />
+  <path d="M16 2v4" />
+  <path d="M21 14V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8" />
+  <path d="M3 10h18" />
+  <path d="m16 20 2 2 4-4" />
+</svg></div>
+        <h3>Full Wedding Planning</h3>
+        <p>From venue selection to vendor booking to the final toast — a start-to-finish partnership for couples who want it all handled.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><!-- @license lucide-static v1.27.0 - ISC -->
+<svg
+  class="lucide lucide-clipboard-list"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+  <path d="M12 11h4" />
+  <path d="M12 16h4" />
+  <path d="M8 11h.01" />
+  <path d="M8 16h.01" />
+</svg></div>
+        <span class="service-price">Starting at $500</span>
+        <h3>Day-Of Coordination</h3>
+        <p>You've planned every detail — now let us handle it behind the scenes. Timeline creation, vendor confirmations, and full-day on-site management so you can just enjoy it.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><!-- @license lucide-static v1.27.0 - ISC -->
+<svg
+  class="lucide lucide-pen-line"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M13 21h8" />
+  <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
+</svg></div>
+        <span class="service-price">Only $85</span>
+        <h3>Sign &amp; Dip</h3>
+        <p>Fast, simple, and legal. Skip the traditional ceremony — we verify, witness, and sign your marriage license so you're officially married, no fuss required.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><!-- @license lucide-static v1.27.0 - ISC -->
+<svg
+  class="lucide lucide-mic-vocal"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m11 7.601-5.994 8.19a1 1 0 0 0 .1 1.298l.817.818a1 1 0 0 0 1.314.087L15.09 12" />
+  <path d="M16.5 21.174C15.5 20.5 14.372 20 13 20c-2.058 0-3.928 2.356-6 2-2.072-.356-2.775-3.369-1.5-4.5" />
+  <circle cx="16" cy="7" r="5" />
+</svg></div>
+        <h3>Officiant Services</h3>
+        <p>A warm, personalized ceremony that sounds like you two — traditional, non-traditional, or somewhere beautifully in between.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why-strip">
+  <div class="container why-grid">
+    <div class="why-item"><!-- @license lucide-static v1.27.0 - ISC -->
+<svg
+  class="lucide lucide-heart-handshake"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762" />
+</svg><h4>Personalized Care</h4><p>No cookie-cutter timelines — every plan is built around you.</p></div>
+    <div class="why-item"><!-- @license lucide-static v1.27.0 - ISC -->
+<svg
+  class="lucide lucide-users"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+  <circle cx="9" cy="7" r="4" />
+</svg><h4>Trusted Vendor Network</h4><p>A curated roster of Central Texas's best, vetted by us.</p></div>
+    <div class="why-item"><!-- @license lucide-static v1.27.0 - ISC -->
+<svg
+  class="lucide lucide-shield-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" />
+</svg><h4>Day-Of Peace of Mind</h4><p>We handle the chaos so your family doesn't have to.</p></div>
+    <div class="why-item"><!-- @license lucide-static v1.27.0 - ISC -->
+<svg
+  class="lucide lucide-sparkles"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg><h4>Local Expertise</h4><p>Deep roots in the Killeen & Central Texas wedding scene.</p></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="eyebrow">Real Weddings</div>
+    <h2 class="section-title">Moments We've Been Honored To Hold</h2>
+    <p class="section-sub">A glimpse from ceremonies and receptions we've had the privilege of coordinating and officiating across Central Texas.</p>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="gallery1.jpg" alt="Elegant outdoor wedding reception table setting with bride and groom in the background">
+        <div class="gallery-caption">Every Detail, Curated</div>
+      </div>
+      <div class="gallery-item">
+        <img src="gallery2.jpg" alt="Close-up of bride and groom holding hands beside a bouquet">
+        <div class="gallery-caption">The Little Moments</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="expo-banner" id="expo">
+  <div class="container expo-inner">
+    <div class="expo-text">
+      <div class="eyebrow">Hosted by KJ Bridal & Co.</div>
+      <h3>The Wedding Expo — Connect. Collaborate. Book More.</h3>
+      <p>Calling all wedding vendors — stylists, bridal shops, makeup artists, bartenders & more. Meet engaged couples, build relationships, and get booked.</p>
+      <div class="expo-meta">
+        <span><!-- @license lucide-static v1.27.0 - ISC -->
+<svg
+  class="lucide lucide-calendar"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8 2v4" />
+  <path d="M16 2v4" />
+  <rect width="18" height="18" x="3" y="4" rx="2" />
+  <path d="M3 10h18" />
+</svg>Saturday, January 30, 2027 · 10AM–5PM</span>
+        <span><!-- @license lucide-static v1.27.0 - ISC -->
+<svg
+  class="lucide lucide-map-pin"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" />
+</svg>Killeen Civic & Conference Center</span>
+        <span><!-- @license lucide-static v1.27.0 - ISC -->
+<svg
+  class="lucide lucide-tag"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
+  <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+</svg>$20 Vendor Booth</span>
+      </div>
+    </div>
+    <a href="#contact" class="btn btn-primary">Reserve a Booth</a>
+  </div>
+</section>
+
+<section class="section" id="reviews">
+  <div class="container">
+    <div class="eyebrow">Kind Words</div>
+    <h2 class="section-title">Couples Who Trusted Us With Their Day</h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Kay made our wedding feel effortless. We didn't stress about a single thing on the day — she handled it all."</p>
+        <div class="testi-who"><div class="testi-avatar">M</div><div><strong>Maria & Daniel</strong><span>Married Oct 2025</span></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Our officiant ceremony felt so personal — guests are still talking about how 'us' it sounded."</p>
+        <div class="testi-who"><div class="testi-avatar">J</div><div><strong>Jasmine & Tyler</strong><span>Married May 2025</span></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Month-of coordination was the best money we spent on the wedding, full stop. Worth every penny."</p>
+        <div class="testi-who"><div class="testi-avatar">A</div><div><strong>Ashley & Marcus</strong><span>Married Feb 2025</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contact">
+  <div class="container">
+    <div class="eyebrow" style="justify-content:center;">Let's Create Magic Together</div>
+    <h2>Ready to Start Planning?</h2>
+    <p>Reserve a free discovery call and let's talk about your date, your vision, and how KJ Bridal & Co. can bring it to life.</p>
+    <div class="btn-row" style="justify-content:center;">
+      <a href="tel:5126553328" class="btn btn-primary"><!-- @license lucide-static v1.27.0 - ISC -->
+<svg
+  class="lucide lucide-phone"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />
+</svg>512-655-3328</a>
+      <a href="mailto:kjbridalco@outlook.com" class="btn btn-outline" style="border-color:var(--mauve);color:var(--burgundy);"><!-- @license lucide-static v1.27.0 - ISC -->
+<svg
+  class="lucide lucide-mail"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+  <rect x="2" y="4" width="20" height="16" rx="2" />
+</svg>Email Us</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo"><span class="mark"><!-- @license lucide-static v1.27.0 - ISC -->
+<svg
+  class="lucide lucide-gem"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10.5 3 8 9l4 13 4-13-2.5-6" />
+  <path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z" />
+  <path d="M2 9h20" />
+</svg></span>KJ Bridal & Co.</div>
+        <p>Wedding coordination, planning & officiant services rooted in Central Texas. Creating seamless celebrations and unforgettable memories.</p>
+        <div class="footer-social">
+          <a href="#"><svg style="width:16px;height:16px;;display:inline-block;vertical-align:middle;flex-shrink:0;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#"><svg style="width:16px;height:16px;;display:inline-block;vertical-align:middle;flex-shrink:0;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="#"><!-- @license lucide-static v1.27.0 - ISC -->
+<svg
+  class="lucide lucide-music-2"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="18" r="4" />
+  <path d="M12 18V2l7 4" />
+</svg></a>
+        </div>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#expo">Wedding Expo</a></li><li><a href="#reviews">Reviews</a></li></ul>
+      </div>
+      <div>
+        <h5>Services</h5>
+        <ul><li><a href="#services">Full Planning</a></li><li><a href="#services">Day-Of Coordination</a></li><li><a href="#services">Sign &amp; Dip</a></li><li><a href="#services">Officiant</a></li></ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="tel:5126553328">512-655-3328</a></li>
+          <li><a href="mailto:kjbridalco@outlook.com">kjbridalco@outlook.com</a></li>
+          <li><a href="#">Killeen, TX & Central Texas</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 KJ Bridal & Co. All rights reserved.</span>
+      <span>Site mockup — for pitch review only</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Preview expiration countdown — edit EXPIRES_AT to change the deadline.
+  var EXPIRES_AT = new Date("2026-08-03T23:59:59-05:00").getTime(); // 7 days from publish (2026-07-27 AM CT)
+  var countdownEl = document.getElementById("countdownText");
+  var barEl = document.getElementById("previewBar");
+  function tick(){
+    var diff = EXPIRES_AT - Date.now();
+    if (diff <= 0){
+      countdownEl.textContent = "no longer available";
+      barEl.style.background = "#3a1414";
+      clearInterval(timer);
+      return;
+    }
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor((diff % 86400000) / 3600000);
+    var m = Math.floor((diff % 3600000) / 60000);
+    var parts = [];
+    if (d) parts.push(d + "d");
+    parts.push(h + "h");
+    parts.push(m + "m");
+    countdownEl.textContent = parts.join(" ");
+  }
+  tick();
+  var timer = setInterval(tick, 60000);
+</script>
+
+<script>
+  // Mobile menu toggle
+  var menuToggle = document.getElementById("menuToggle");
+  var mobileMenu = document.getElementById("mobileMenu");
+  menuToggle.addEventListener("click", function(){
+    var isOpen = mobileMenu.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  });
+  mobileMenu.querySelectorAll("a").forEach(function(link){
+    link.addEventListener("click", function(){
+      mobileMenu.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+</script>
+
+</body>
+</html>
